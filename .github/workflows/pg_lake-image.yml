@@ -54,6 +54,6 @@ jobs:
             PG_MAJOR=${{ env.PG_MAJOR }}
             PARTMAN_VERSION=${{ env.PARTMAN_VERSION }}
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/${{ matrix.image }}:${{ env.PG_LAKE_REF }}-pg${{ env.PG_MAJOR }}
+          tags: ghcr.io/frankapiyo/${{ matrix.image }}:${{ env.PG_LAKE_REF }}-pg${{ env.PG_MAJOR }}
           cache-from: type=gha,scope=${{ matrix.target }}
           cache-to: type=gha,mode=max,scope=${{ matrix.target }}
