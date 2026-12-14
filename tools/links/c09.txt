@@ -1,0 +1,4 @@
+https://www.youtube.com/watch?v=qjK4mb6sZ2E&t=312s
+https://arrow.apache.org/adbc/current/driver/postgresql.html#type-support
+https://arrow.apache.org/docs/format/Columnar.html#physical-memory-layout
+https://duckdb.org/docs/2.0/guides/python/sql_on_arrow.html

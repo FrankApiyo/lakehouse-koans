@@ -1,0 +1,4 @@
+https://parquet.apache.org/docs/file-format/
+https://duckdb.org/docs/2.0/data/parquet/metadata.html#parquet-metadata
+https://duckdb.org/docs/2.0/data/parquet/tips.html#sorting-rows-to-improve-row-group-pruning
+https://www.youtube.com/watch?v=8jHSGdk_Iqg&t=205s

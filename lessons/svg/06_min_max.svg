@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" width="820" height="400" role="img" aria-label="Each bar is one row group&#x27;s id range, min to max, from the footer. The red band is WHERE id BETWEEN 5000 AND 5100. Sorted, only row group 2 can match and four are skipped; shuffled, every range covers the band and all five are read">
+<defs><marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/></marker><marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/></marker><marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker><marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker></defs>
+<rect width="820" height="400" fill="#fafaf9"/>
+<rect x="443" y="34" width="9.90" height="316" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<text x="445" y="24" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#dc2626">WHERE id BETWEEN 5000 AND 5100</tspan></text>
+<text x="20" y="56" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="start" fill="#1f2937" font-weight="bold" xml:space="preserve">written sorted by id</text>
+<text x="140" y="83" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#1f2937" font-weight="normal" xml:space="preserve">row group 0</text>
+<rect x="150" y="70" width="120.77" height="18" rx="2" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
+<text x="760" y="83" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">skip</tspan></text>
+<text x="140" y="107" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#1f2937" font-weight="normal" xml:space="preserve">row group 1</text>
+<rect x="270.83" y="94" width="120.77" height="18" rx="2" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
+<text x="760" y="107" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">skip</tspan></text>
+<text x="140" y="131" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#1f2937" font-weight="normal" xml:space="preserve">row group 2</text>
+<rect x="391.66" y="118" width="120.77" height="18" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="760" y="131" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#2563eb">read</tspan></text>
+<text x="140" y="155" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#1f2937" font-weight="normal" xml:space="preserve">row group 3</text>
+<rect x="512.50" y="142" width="120.77" height="18" rx="2" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
+<text x="760" y="155" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">skip</tspan></text>
+<text x="140" y="179" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#1f2937" font-weight="normal" xml:space="preserve">row group 4</text>
+<rect x="633.33" y="166" width="106.61" height="18" rx="2" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
+<text x="760" y="179" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">skip</tspan></text>
+<text x="20" y="210" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="start" fill="#1f2937" font-weight="bold" xml:space="preserve">written shuffled</text>
+<text x="140" y="237" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#1f2937" font-weight="normal" xml:space="preserve">row group 0</text>
+<rect x="150" y="224" width="589.88" height="18" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="760" y="237" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#2563eb">read</tspan></text>
+<text x="140" y="261" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#1f2937" font-weight="normal" xml:space="preserve">row group 1</text>
+<rect x="150.06" y="248" width="589.88" height="18" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="760" y="261" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#2563eb">read</tspan></text>
+<text x="140" y="285" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#1f2937" font-weight="normal" xml:space="preserve">row group 2</text>
+<rect x="150.18" y="272" width="589.59" height="18" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="760" y="285" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#2563eb">read</tspan></text>
+<text x="140" y="309" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#1f2937" font-weight="normal" xml:space="preserve">row group 3</text>
+<rect x="150.47" y="296" width="589.23" height="18" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="760" y="309" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#2563eb">read</tspan></text>
+<text x="140" y="333" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#1f2937" font-weight="normal" xml:space="preserve">row group 4</text>
+<rect x="150.53" y="320" width="588.58" height="18" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="760" y="333" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#2563eb">read</tspan></text>
+<line x1="150" y1="360" x2="740" y2="360" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="150" y1="356" x2="150" y2="364" stroke="#6b7280" stroke-width="1.5"/>
+<text x="150" y="380" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">0</tspan></text>
+<line x1="445" y1="356" x2="445" y2="364" stroke="#6b7280" stroke-width="1.5"/>
+<text x="445" y="380" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">5000</tspan></text>
+<line x1="739.94" y1="356" x2="739.94" y2="364" stroke="#6b7280" stroke-width="1.5"/>
+<text x="739.94" y="380" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">9999</tspan></text>
+<text x="750" y="364" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">id</tspan></text>
+</svg>

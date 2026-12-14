@@ -1,0 +1,4 @@
+https://github.com/duckdb/pg_duckdb/blob/v1.2.3/docs/gotchas_and_syntax.md#transactions
+https://github.com/duckdb/pg_duckdb/blob/v1.2.3/docs/secrets.md#how-it-works
+https://github.com/duckdb/pg_duckdb/blob/v1.2.3/docs/types.md#duckdbrow
+https://github.com/duckdb/pg_duckdb/blob/v1.2.3/docs/settings.md#duckdbforce_execution

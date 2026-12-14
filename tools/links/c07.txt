@@ -1,0 +1,4 @@
+https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-choose
+https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#path-style-access
+https://duckdb.org/docs/2.0/configuration/secrets_manager.html#creating-multiple-secrets-for-the-same-service-type
+https://iceberg.apache.org/spec/#file-system-operations

@@ -1,0 +1,4 @@
+https://duckdb.org/docs/2.0/data/csv/auto_detection.html#sample-size
+https://duckdb.org/docs/2.0/core_extensions/postgres/overview.html#usage
+https://duckdb.org/docs/2.0/sql/dialect/keywords_and_identifiers.html#identifiers
+https://www.youtube.com/watch?v=Bn2W0z31gtI&t=328s

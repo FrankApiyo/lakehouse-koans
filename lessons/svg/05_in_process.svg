@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" width="820" height="400" role="img" aria-label="DuckDB runs inside the Python process. It reads local files by name, attaches Postgres with the postgres extension, and reads the bucket with httpfs and a secret">
+<defs><marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/></marker><marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/></marker><marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker><marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker></defs>
+<rect width="820" height="400" fill="#fafaf9"/>
+<rect x="250" y="30" width="320" height="330" rx="4" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="410" y="54" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">one Python process (pytest)</tspan></text>
+<rect x="290" y="70" width="240" height="64" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<text x="410" y="98" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">duck = duckdb.connect()</text>
+<text x="410" y="114" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">no server, no port</tspan></text>
+<rect x="290" y="170" width="240" height="150" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="410" y="250" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">DuckDB</text>
+<text x="410" y="270" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">columnar engine</tspan></text>
+<text x="410" y="288" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">in memory, or a .duckdb file</tspan></text>
+<line x1="410" y1="134" x2="410" y2="166" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow-ink)"/>
+<text x="110" y="54" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="bold" xml:space="preserve">files on your disk</text>
+<rect x="20" y="76" width="180" height="56" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<text x="110" y="100" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">sales.csv</text>
+<text x="110" y="116" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">delimiter and types sniffed</tspan></text>
+<line x1="204" y1="104" x2="286" y2="200" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow-ink)"/>
+<rect x="20" y="158" width="180" height="56" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<text x="110" y="182" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">people.json</text>
+<text x="110" y="198" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">nested lists kept</tspan></text>
+<line x1="204" y1="186" x2="286" y2="240" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow-ink)"/>
+<rect x="20" y="240" width="180" height="56" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<text x="110" y="264" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">visits.parquet</text>
+<text x="110" y="280" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">schema in the footer</tspan></text>
+<line x1="204" y1="268" x2="286" y2="280" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow-ink)"/>
+<rect x="620" y="70" width="180" height="90" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="710" y="111" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">pg  :55432</text>
+<text x="710" y="127" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">ATTACH ... (TYPE postgres)</tspan></text>
+<text x="710" y="140" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">schema c05</tspan></text>
+<line x1="534" y1="210" x2="616" y2="120" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+<text x="578" y="152" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="end" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#2563eb">postgres</tspan></text>
+<rect x="620" y="240" width="180" height="90" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="710" y="281" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">s3  :59000</text>
+<text x="710" y="297" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">bucket lake</tspan></text>
+<text x="710" y="310" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">httpfs + CREATE SECRET</tspan></text>
+<line x1="534" y1="280" x2="616" y2="285" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arrow-orange)"/>
+<text x="575" y="272" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#ea580c">httpfs</tspan></text>
+<text x="410" y="386" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">One query can join all three: FROM 'orders.csv' JOIN pg.customers</text>
+</svg>
