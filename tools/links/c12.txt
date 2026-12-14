@@ -1,0 +1,4 @@
+https://iceberg.apache.org/spec/#schema-evolution
+https://duckdb.org/docs/2.0/core_extensions/iceberg/overview.html#time-travel-1
+https://duckdb.org/docs/2.0/core_extensions/iceberg/iceberg_functions.html#iceberg_rollback_to_snapshot
+https://www.youtube.com/watch?v=a-yQ_-xKaKQ&t=628s

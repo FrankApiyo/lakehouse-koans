@@ -1,0 +1,4 @@
+https://iceberg.apache.org/spec/#row-level-deletes
+https://iceberg.apache.org/docs/latest/maintenance/#delete-orphan-files
+https://duckdb.org/docs/2.0/core_extensions/iceberg/iceberg_functions.html#iceberg_rewrite_data_files
+https://www.youtube.com/watch?v=y_uSHuQyWQk&t=360s

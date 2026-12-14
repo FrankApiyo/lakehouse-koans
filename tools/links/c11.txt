@@ -1,0 +1,4 @@
+https://iceberg.apache.org/spec/#metastore-tables
+https://github.com/apache/iceberg/blob/apache-iceberg-1.12.0/open-api/rest-catalog-open-api.yaml#L1118-L1172
+https://www.youtube.com/watch?v=y_uSHuQyWQk&t=298s
+https://www.youtube.com/watch?v=a-yQ_-xKaKQ&t=91s

@@ -27,6 +27,7 @@ from stack import (
     WAREHOUSE,
     empty_prefix,
     ensure,
+    purge_namespace,
 )
 
 
@@ -82,21 +83,21 @@ def lake(_core) -> str:
 @pytest.fixture(scope="module")
 def _catalog(_core):
     ensure("catalog")
-    conn = _attach_catalog()
+    purge_namespace(_core)
+    conn = attach_catalog()
     conn.execute(f"CREATE SCHEMA IF NOT EXISTS cat.{_core}")
-    for (table,) in conn.execute(
-        "SELECT table_name FROM information_schema.tables "
-        "WHERE table_catalog = 'cat' AND table_schema = ?",
-        [_core],
-    ).fetchall():
-        conn.execute(f"DROP TABLE cat.{_core}.{table}")
     conn.close()
     return _core
 
 
-def _attach_catalog() -> duckdb.DuckDBPyConnection:
+def attach_catalog() -> duckdb.DuckDBPyConnection:
+    """DuckDB with the Lakekeeper catalog attached as cat."""
     conn = duckdb_connection()
     conn.execute("INSTALL iceberg; LOAD iceberg")
+    # With the metadata log on, DuckDB compares its transaction start with the
+    # table's last-updated-ms, and a Docker clock running ahead makes it rebuild
+    # the table from metadata-log and fail.
+    conn.execute("SET iceberg_use_metadata_log = false")
     # Lakekeeper would hand out its in-network S3 address, which the host cannot
     # resolve, so DuckDB uses its own secret instead of delegated credentials.
     conn.execute(
@@ -108,7 +109,7 @@ def _attach_catalog() -> duckdb.DuckDBPyConnection:
 
 @pytest.fixture
 def catalog(_catalog):
-    conn = _attach_catalog()
+    conn = attach_catalog()
     yield conn
     conn.close()
 

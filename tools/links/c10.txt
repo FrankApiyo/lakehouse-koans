@@ -1,0 +1,4 @@
+https://www.youtube.com/watch?v=y_uSHuQyWQk&t=31s
+https://iceberg.apache.org/spec/#manifests
+https://iceberg.apache.org/spec/#binary-single-value-serialization
+https://iceberg.apache.org/spec/#position-delete-files

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" width="820" height="430" role="img" aria-label="Three inserts make three snapshots, each pointing at its parent. The main pointer names the current one. Time travel reads an older snapshot by id or by timestamp">
+<defs><marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/></marker><marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/></marker><marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker><marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker></defs>
+<rect width="820" height="430" fill="#fafaf9"/>
+<text x="20" y="30" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="start" fill="#1f2937" font-weight="bold" xml:space="preserve">Every commit is a snapshot</text>
+<rect x="40" y="70" width="150" height="62" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="115" y="90" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">snapshot 1</text>
+<text x="115" y="108" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">1 Nairobi</text>
+<text x="115" y="124" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">append</tspan></text>
+<rect x="300" y="70" width="150" height="62" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="375" y="90" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">snapshot 2</text>
+<text x="375" y="108" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">+ 2 Kisumu</text>
+<text x="375" y="124" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">append</tspan></text>
+<rect x="560" y="70" width="150" height="62" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="635" y="90" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">snapshot 3</text>
+<text x="635" y="108" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">+ 3 Mombasa</text>
+<text x="635" y="124" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">append</tspan></text>
+<line x1="296" y1="101" x2="194" y2="101" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+<line x1="556" y1="101" x2="454" y2="101" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+<text x="245" y="93" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">parent</tspan></text>
+<text x="505" y="93" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">parent</tspan></text>
+<rect x="580" y="172" width="110" height="34" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="635" y="194" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">main</text>
+<line x1="635" y1="172" x2="635" y2="136" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+<text x="700" y="194" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">current</tspan></text>
+<text x="20" y="192" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">CREATE TABLE made no snapshot</tspan></text>
+<line x1="20" y1="230" x2="800" y2="230" stroke="#6b7280" stroke-width="1" marker-end="url(#arrow-muted)"/>
+<text x="800" y="248" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="end" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">time</tspan></text>
+<line x1="115" y1="224" x2="115" y2="236" stroke="#1f2937" stroke-width="1.5"/>
+<text x="115" y="248" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">t1</text>
+<line x1="375" y1="224" x2="375" y2="236" stroke="#1f2937" stroke-width="1.5"/>
+<text x="375" y="248" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">t2</text>
+<line x1="635" y1="224" x2="635" y2="236" stroke="#1f2937" stroke-width="1.5"/>
+<text x="635" y="248" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">t3</text>
+<text x="20" y="290" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="start" fill="#1f2937" font-weight="bold" xml:space="preserve">Reading the past</text>
+<rect x="20" y="304" width="380" height="40" rx="4" fill="#fef3c7" stroke="#6b7280" stroke-width="1"/>
+<text x="28" y="322" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve">AT (VERSION =&gt; &lt;snapshot 1 id&gt;)</text>
+<text x="28" y="337" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#16a34a">-&gt; 1 Nairobi</tspan></text>
+<rect x="420" y="304" width="380" height="70" rx="4" fill="#fef3c7" stroke="#6b7280" stroke-width="1"/>
+<text x="428" y="322" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve">AT (TIMESTAMP =&gt; t2)</text>
+<text x="428" y="337" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#16a34a">-&gt; 1, 2       last snapshot at or before t2</tspan></text>
+<text x="428" y="352" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve">AT (TIMESTAMP =&gt; t2 - 1 ms)  -&gt; 1</text>
+<text x="428" y="367" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#dc2626">AT (TIMESTAMP =&gt; t1 - 1 ms)  -&gt; error</tspan></text>
+<text x="20" y="410" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">Old snapshots stay in the metadata until they are expired (chapter 13).</tspan></text>
+</svg>

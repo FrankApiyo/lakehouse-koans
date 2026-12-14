@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" width="820" height="470" role="img" aria-label="Left: DuckDB in pytest and DuckDB inside Postgres both ask the same catalog for cat.c11.events, at two addresses, and read the same files in the bucket with no copy. Right: the table&#x27;s folder alone has metadata files 00000 to 00002 and a stray 00009 that nobody committed. iceberg_scan refuses to pick one; told to guess, it takes 00009">
+<defs><marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/></marker><marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/></marker><marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker><marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker></defs>
+<rect width="820" height="470" fill="#fafaf9"/>
+<text x="210" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="bold" xml:space="preserve">with a catalog: one current file</text>
+<rect x="20" y="44" width="170" height="56" rx="4" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5"/>
+<text x="105" y="68" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">pytest DuckDB</text>
+<text x="105" y="84" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">writes 600, then 400</tspan></text>
+<rect x="230" y="44" width="170" height="56" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="315" y="68" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">pg: pg_duckdb</text>
+<text x="315" y="84" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">reads 600, then 1000</tspan></text>
+<rect x="110" y="160" width="200" height="56" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="210" y="184" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">catalog</text>
+<text x="210" y="200" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">events → 00002</tspan></text>
+<line x1="105" y1="100" x2="170" y2="156" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+<line x1="315" y1="100" x2="250" y2="156" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+<text x="60" y="136" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">127.0.0.1:58181</tspan></text>
+<text x="360" y="136" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">lakekeeper:8181</tspan></text>
+<rect x="20" y="260" width="380" height="180" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="36" y="282" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve">s3://lake/warehouse/&lt;uuid&gt;/</text>
+<rect x="40" y="296" width="340" height="30" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="210" y="316" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">00000-....metadata.json</tspan></text>
+<rect x="40" y="336" width="340" height="30" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="210" y="356" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">00001-....metadata.json</tspan></text>
+<rect x="40" y="376" width="340" height="30" rx="4" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+<text x="210" y="396" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">00002-....metadata.json</text>
+<line x1="310" y1="188" x2="395" y2="188" stroke="#16a34a" stroke-width="1.5"/>
+<line x1="395" y1="188" x2="395" y2="391" stroke="#16a34a" stroke-width="1.5"/>
+<line x1="395" y1="391" x2="383" y2="391" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+<text x="210" y="430" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">data and manifests: read in place, never copied</tspan></text>
+<text x="615" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="bold" xml:space="preserve">without a catalog: which file?</text>
+<rect x="430" y="44" width="370" height="220" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="446" y="66" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve">the same folder, read alone</text>
+<rect x="450" y="80" width="330" height="30" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="615" y="100" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">00000-....metadata.json</tspan></text>
+<rect x="450" y="120" width="330" height="30" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="615" y="140" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">00001-....metadata.json</tspan></text>
+<rect x="450" y="160" width="330" height="30" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="615" y="180" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">00002-....metadata.json</tspan></text>
+<rect x="450" y="200" width="330" height="30" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="615" y="220" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#dc2626">00009-stray.gz.metadata.json</tspan></text>
+<text x="615" y="254" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#dc2626">written by a writer whose commit failed</tspan></text>
+<rect x="430" y="290" width="370" height="40" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<text x="438" y="308" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve">iceberg_scan('&lt;folder&gt;')</text>
+<text x="438" y="323" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#dc2626">refused: no version-hint could be found</tspan></text>
+<rect x="430" y="350" width="370" height="40" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<text x="438" y="368" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve">SET unsafe_enable_version_guessing</text>
+<text x="438" y="383" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#dc2626">reads 00009: 1 row; the catalog says 2</tspan></text>
+<text x="615" y="430" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">a lake with no pointer is back to chapter 01's swamp</tspan></text>
+</svg>

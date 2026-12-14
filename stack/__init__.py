@@ -6,12 +6,15 @@ starts, so a chapter can be run again and again, and two chapters never see
 each other's tables or files.
 """
 
+import json
 import os
 import shutil
 import socket
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
 BUCKET = "lake"
@@ -111,3 +114,27 @@ def empty_prefix(prefix: str) -> None:
     )
     if result.returncode != 0:
         raise StackNotReady(f"could not empty s3://{BUCKET}/{prefix}/: {result.stderr}")
+
+
+def _rest(method: str, path: str) -> dict:
+    request = Request(f"{CATALOG_URL}{path}", method=method)
+    with urlopen(request, timeout=30) as response:
+        body = response.read()
+    return json.loads(body) if body else {}
+
+
+def purge_namespace(namespace: str) -> None:
+    """Drop every table in an Iceberg namespace and delete its files.
+
+    DuckDB's DROP TABLE asks the catalog to keep the files, so a chapter reset
+    goes through the REST API with purgeRequested=true instead.
+    """
+    prefix = _rest("GET", f"/v1/config?warehouse={WAREHOUSE}")["defaults"]["prefix"]
+    try:
+        listing = _rest("GET", f"/v1/{prefix}/namespaces/{namespace}/tables")
+    except HTTPError as missing:
+        if missing.code == 404:
+            return
+        raise
+    for table in listing.get("identifiers", []):
+        _rest("DELETE", f"/v1/{prefix}/namespaces/{namespace}/tables/{table['name']}?purgeRequested=true")
