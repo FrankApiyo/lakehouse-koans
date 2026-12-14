@@ -1,0 +1,104 @@
+"""The local stack the koans talk to: connections, buckets and the compose profiles.
+
+Every chapter works in its own Postgres schema and its own bucket prefix, both
+named after the chapter (c05, c10 ...). They are emptied when the chapter
+starts, so a chapter can be run again and again, and two chapters never see
+each other's tables or files.
+"""
+
+import os
+import shutil
+import socket
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BUCKET = "lake"
+S3_KEY = "koan"
+S3_SECRET = "koansecret"
+
+CORE_DSN = os.environ.get("KOANS_PG", "postgresql://postgres:koan@127.0.0.1:55432/postgres")
+LAKE_DSN = os.environ.get("KOANS_LAKE_PG", "postgresql://postgres@127.0.0.1:55433/postgres")
+S3_ENDPOINT = os.environ.get("KOANS_S3", "127.0.0.1:59000")
+CATALOG_URL = os.environ.get("KOANS_CATALOG", "http://127.0.0.1:58181/catalog")
+WAREHOUSE = "koans"
+
+LAKE_IMAGES = (
+    "ghcr.io/frankapiyo/pg_lake:v3.7.4-pg18",
+    "ghcr.io/frankapiyo/pgduck-server:v3.7.4-pg18",
+)
+
+
+@dataclass(frozen=True)
+class Profile:
+    name: str
+    port: int
+    compose_profile: str | None
+
+
+PROFILES = {
+    "core": Profile("core", 55432, None),
+    "catalog": Profile("catalog", 58181, "catalog"),
+    "lake": Profile("lake", 55433, "lake"),
+}
+
+
+class StackNotReady(RuntimeError):
+    pass
+
+
+def _listening(port: int) -> bool:
+    try:
+        with socket.create_connection(("127.0.0.1", port), timeout=0.5):
+            return True
+    except OSError:
+        return False
+
+
+def _docker(*args: str) -> subprocess.CompletedProcess:
+    if shutil.which("docker") is None:
+        raise StackNotReady("Docker is not installed or not on PATH. The koans need Docker.")
+    return subprocess.run(
+        ["docker", "compose", *args], cwd=ROOT, capture_output=True, text=True, check=False
+    )
+
+
+def lake_images_missing() -> list[str]:
+    return [
+        image
+        for image in LAKE_IMAGES
+        if subprocess.run(
+            ["docker", "image", "inspect", image], capture_output=True, check=False
+        ).returncode
+        != 0
+    ]
+
+
+def ensure(profile_name: str) -> None:
+    """Start the services a chapter needs, unless they already answer."""
+    profile = PROFILES[profile_name]
+    if _listening(profile.port) and _listening(PROFILES["core"].port):
+        return
+    if profile_name == "lake" and lake_images_missing():
+        raise StackNotReady(
+            "This chapter needs the pg_lake images, about 6 GB on disk. "
+            "Run ./meditate --pull-lake, which checks free disk first."
+        )
+    args = ["--profile", profile.compose_profile] if profile.compose_profile else []
+    result = _docker(*args, "up", "-d", "--build", "--wait")
+    if result.returncode != 0:
+        raise StackNotReady(
+            f"docker compose could not start the {profile_name} stack:\n{result.stderr[-2000:]}"
+        )
+
+
+def empty_prefix(prefix: str) -> None:
+    """Remove every object under s3://lake/<prefix>/."""
+    result = _docker(
+        "exec", "-T", "s3", "sh", "-c",
+        f"mc alias set l http://127.0.0.1:9000 {S3_KEY} {S3_SECRET} >/dev/null && "
+        f"mc rm --recursive --force l/{BUCKET}/{prefix}/ >/dev/null 2>&1; true",
+    )
+    if result.returncode != 0:
+        raise StackNotReady(f"could not empty s3://{BUCKET}/{prefix}/: {result.stderr}")

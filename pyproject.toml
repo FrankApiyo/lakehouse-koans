@@ -1,0 +1,18 @@
+[project]
+name = "lakehouse-koans"
+version = "0.1.0"
+description = "Koans for Postgres, DuckDB, Iceberg and the lakehouse, run against a local Docker stack"
+requires-python = ">=3.13"
+dependencies = [
+  "pytest>=8",
+  "psycopg[binary]>=3.3,<4",
+  "duckdb>=2.0.1,<2.1",
+  "pyarrow>=26,<27",
+  "adbc-driver-postgresql>=1.13,<2",
+]
+
+[tool.pytest.ini_options]
+addopts = "-x -q --no-header -p no:cacheprovider --import-mode=importlib"
+testpaths = ["koans"]
+python_files = ["*_test.py", "test_*.py"]
+pythonpath = [".", "tools"]

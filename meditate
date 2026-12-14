@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Run the koans, or manage the stack they run against.
+
+    ./meditate              run every chapter, stop at the first koan that fails
+    ./meditate 07           run only the chapter whose name starts with 07
+    ./meditate --pull-lake  download the pg_lake images (~6 GB) after a disk check
+    ./meditate --down       stop every container and delete their volumes
+    ./meditate --remove-lake  print the command that frees the pg_lake images
+"""
+
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+from stack import LAKE_IMAGES, lake_images_missing  # noqa: E402
+
+LAKE_DOWNLOAD_GB = 6
+MIN_FREE_GB_AFTER = 15
+
+
+def python() -> str:
+    venv = ROOT / ".venv" / "bin" / "python"
+    return str(venv) if venv.exists() else sys.executable
+
+
+def run_koans(chapter: str | None) -> int:
+    target = ["koans"]
+    if chapter:
+        matches = sorted((ROOT / "koans").glob(f"{chapter}*_test.py"))
+        if not matches:
+            print(f"No chapter starts with {chapter}.")
+            return 2
+        target = [str(path.relative_to(ROOT)) for path in matches]
+    return subprocess.call([python(), "-m", "pytest", *target], cwd=ROOT)
+
+
+def pull_lake() -> int:
+    missing = lake_images_missing()
+    if not missing:
+        print("The pg_lake images are already here.")
+        return 0
+    free_gb = shutil.disk_usage(ROOT).free / 2**30
+    print(f"The pg_lake images take about {LAKE_DOWNLOAD_GB} GB. Free disk: {free_gb:.0f} GB.")
+    if free_gb - LAKE_DOWNLOAD_GB < MIN_FREE_GB_AFTER:
+        print(f"That would leave less than {MIN_FREE_GB_AFTER} GB free. Free some space first.")
+        return 1
+    if input("Download them now? [y/N] ").strip().lower() != "y":
+        return 1
+    for image in missing:
+        if subprocess.call(["docker", "pull", image]) != 0:
+            return 1
+    return 0
+
+
+def down() -> int:
+    return subprocess.call(
+        ["docker", "compose", "--profile", "*", "down", "--volumes", "--remove-orphans"], cwd=ROOT
+    )
+
+
+def main(args: list[str]) -> int:
+    if args[:1] == ["--pull-lake"]:
+        return pull_lake()
+    if args[:1] == ["--down"]:
+        return down()
+    if args[:1] == ["--remove-lake"]:
+        print("docker rmi " + " ".join(LAKE_IMAGES))
+        return 0
+    if args and args[0].startswith("-"):
+        print(__doc__)
+        return 2
+    return run_koans(args[0] if args else None)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

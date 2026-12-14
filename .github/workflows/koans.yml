@@ -1,0 +1,23 @@
+name: koans
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  honest:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv venv -p 3.13 && uv pip install -r pyproject.toml
+      - name: Pull the pg_lake images
+        run: |
+          docker pull -q ghcr.io/frankapiyo/pg_lake:v3.7.4-pg18
+          docker pull -q ghcr.io/frankapiyo/pgduck-server:v3.7.4-pg18
+      - run: docker compose --profile catalog --profile lake up -d --build --wait
+      - run: .venv/bin/python -m pytest tests/ -p no:cacheprovider -q
+      - if: failure()
+        run: docker compose --profile catalog --profile lake logs --tail 200

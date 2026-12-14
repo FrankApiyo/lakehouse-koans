@@ -1,0 +1,103 @@
+# The stack the koans talk to. Services without a profile always run; the
+# heavier ones join only when a chapter asks for their profile.
+# Every credential here is a throwaway for a local learning stack.
+name: lakehouse-koans
+
+x-lakekeeper-env: &lakekeeper-env
+  LAKEKEEPER__PG_ENCRYPTION_KEY: koans-not-secret
+  LAKEKEEPER__PG_DATABASE_URL_READ: postgresql://postgres:koan@pg:5432/lakekeeper
+  LAKEKEEPER__PG_DATABASE_URL_WRITE: postgresql://postgres:koan@pg:5432/lakekeeper
+  RUST_LOG: warn
+
+services:
+  pg:
+    build: docker/core
+    image: lakehouse-koans/pg:18-duckdb1.2.3
+    environment: { POSTGRES_PASSWORD: koan }
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=pg_duckdb,pg_cron
+      - -c
+      - cron.database_name=postgres
+      - -c
+      - wal_level=logical
+      - -c
+      - duckdb.memory_limit=1GB
+    volumes: [./docker/core/init.sql:/docker-entrypoint-initdb.d/9999-koans.sql:ro]
+    ports: ["127.0.0.1:55432:5432"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres"], interval: 2s, retries: 30 }
+
+  s3:
+    image: pgsty/silo:RELEASE.2026-12-07T07-00-00Z
+    command: server /data --console-address ":9001"
+    environment: { MINIO_ROOT_USER: koan, MINIO_ROOT_PASSWORD: koansecret }
+    ports: ["127.0.0.1:59000:9000", "127.0.0.1:59001:9001"]
+    healthcheck: { test: ["CMD", "mc", "ready", "local"], interval: 2s, retries: 30 }
+
+  s3-init:
+    image: pgsty/silo:RELEASE.2026-12-07T07-00-00Z
+    depends_on: { s3: { condition: service_healthy } }
+    entrypoint: /bin/sh
+    command: -c "mc alias set l http://s3:9000 koan koansecret && mc mb --ignore-existing l/lake"
+
+  lakekeeper-migrate:
+    profiles: [catalog]
+    image: quay.io/lakekeeper/catalog:v0.15.3
+    environment: *lakekeeper-env
+    command: ["migrate"]
+    depends_on: { pg: { condition: service_healthy } }
+
+  lakekeeper:
+    profiles: [catalog]
+    image: quay.io/lakekeeper/catalog:v0.15.3
+    environment: *lakekeeper-env
+    command: ["serve"]
+    ports: ["127.0.0.1:58181:8181"]
+    healthcheck: { test: ["CMD", "/home/nonroot/lakekeeper", "healthcheck"], interval: 2s, retries: 30 }
+    depends_on:
+      lakekeeper-migrate: { condition: service_completed_successfully }
+      s3-init: { condition: service_completed_successfully }
+
+  lakekeeper-init:
+    profiles: [catalog]
+    image: curlimages/curl:8.17.0
+    depends_on: { lakekeeper: { condition: service_healthy } }
+    volumes: [./docker/lakekeeper/warehouse.json:/warehouse.json:ro]
+    entrypoint: /bin/sh
+    # Bootstrap answers 4xx once it has run; the warehouse answers 409 once it exists.
+    command:
+      - -c
+      - |
+        curl -s -X POST http://lakekeeper:8181/management/v1/bootstrap -H 'Content-Type: application/json' -d '{"accept-terms-of-use":true}'
+        code=$$(curl -s -o /dev/null -w '%{http_code}' -X POST http://lakekeeper:8181/management/v1/warehouse -H 'Content-Type: application/json' -d @/warehouse.json)
+        case $$code in 201|409) exit 0 ;; *) echo "warehouse: $$code"; exit 1 ;; esac
+
+  lake-pgduck:
+    profiles: [lake]
+    image: ghcr.io/frankapiyo/pgduck-server:v3.7.4-pg18
+    pull_policy: never
+    entrypoint: ["/entrypoint-pgduck-server.sh"]
+    environment: { PGDUCK_MEMORY_LIMIT: 2GB }
+    volumes:
+      - ./docker/pg_lake/entrypoint-pgduck-server.sh:/entrypoint-pgduck-server.sh:ro
+      - ./docker/pg_lake/init-pgduck-server.sql:/init-pgduck-server.sql:ro
+      - pgduck-sockets:/home/postgres/pgduck_socket_dir
+      - pg-lake-tmp:/home/postgres/pgsql-18/data/base/pgsql_tmp
+    healthcheck: { test: ["CMD", "psql", "-p", "5332", "-h", "/home/postgres/pgduck_socket_dir", "-c", "SELECT 1"], interval: 3s, retries: 30 }
+    depends_on: { s3-init: { condition: service_completed_successfully } }
+
+  lake-pg:
+    profiles: [lake]
+    image: ghcr.io/frankapiyo/pg_lake:v3.7.4-pg18
+    pull_policy: never
+    entrypoint: ["/entrypoint-postgres.sh"]
+    ports: ["127.0.0.1:55433:5432"]
+    volumes:
+      - ./docker/pg_lake/entrypoint-postgres.sh:/entrypoint-postgres.sh:ro
+      - pgduck-sockets:/home/postgres/pgduck_socket_dir
+      - pg-lake-tmp:/home/postgres/pgsql-18/data/base/pgsql_tmp
+    healthcheck: { test: ["CMD-SHELL", "psql -U postgres -tAc \"SELECT 1 FROM pg_extension WHERE extname = 'pg_lake'\" | grep -q 1"], interval: 3s, retries: 40 }
+    depends_on: { lake-pgduck: { condition: service_healthy } }
+
+volumes: { pgduck-sockets: {}, pg-lake-tmp: {} }

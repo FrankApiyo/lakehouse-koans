@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lakehouse koans lessons</title>
+<style>
+  :root { color-scheme: light dark; --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #fafaf9; --code: #f3f4f6; --link: #2563eb; --warn: #fef3c7; --warn-line: #d97706; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e5e7eb; --muted: #9ca3af; --line: #374151; --bg: #111827; --code: #1f2937; --link: #93c5fd; --warn: #2a2310; --warn-line: #b45309; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 16px 80px; background: var(--bg); color: var(--ink); font: 16px/1.55 ui-sans-serif, system-ui, sans-serif; overflow-wrap: anywhere; }
+  main { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  p.lead { color: var(--muted); margin: 0 0 28px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 36px; }
+  nav a { color: var(--link); text-decoration: none; font-size: 14px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  nav a:hover, ul.links a:hover { text-decoration: underline; }
+  section { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 28px; }
+  h2 { font-size: 20px; margin: 0 0 10px; }
+  h2 small { color: var(--muted); font-weight: normal; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; margin-right: 8px; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; background: var(--code); padding: 1px 5px; border-radius: 4px; }
+  p, li { margin: 0 0 10px; }
+  p.mistake { background: var(--warn); border-left: 3px solid var(--warn-line); padding: 8px 12px; border-radius: 4px; }
+  figure { margin: 18px 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fafaf9; }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  p.more { color: var(--muted); font-size: 14px; margin: 14px 0 4px; }
+  ul.links { margin: 0; padding-left: 20px; font-size: 14px; }
+  ul.links li { margin: 0 0 4px; }
+  ul.links a { color: var(--link); text-decoration: none; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 16px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Lakehouse koans lessons</h1>
+<p class="lead">The lesson from the top of each chapter, with a picture where a picture says it faster. The page works offline; only the Read more links leave it.</p>
+<nav><a href="#c00">00 about koans</a></nav>
+
+<section id="c00">
+<h2><small>00</small>How a koan works</h2>
+<p>Every file in koans/ is a list of small tests, and each one has a blank, written <code>__</code>. Replace the blank with whatever makes the assertion true, save, and run again. The runner stops at the first failure. It prints the file and line to look at, and the koan's docstring, which we call the meditation.</p>
+<p>There are two kinds of blank. A plain <code>__</code> stands for a value: a number, a string, a list. A <code>__()</code> on a line of its own stands for code you write, often a SQL statement. The meditation says what the code must do. Until you replace it, the code raises NotImplementedError, and the footer points straight at it.</p>
+<p>The koans talk to a real stack in Docker: Postgres with DuckDB inside it, an S3 bucket, and later an Iceberg catalog and <code>pg_lake</code>. The first koan that needs a service starts it, so the first run takes a while. Every chapter works in its own Postgres schema and its own folder in the bucket, both named after the chapter (c00, c01 ...). They are emptied each time the chapter starts, so you can run a chapter as often as you like.</p>
+<p>Each chapter starts with a lesson like this one. The lessons page, lessons/index.html, gathers every lesson in one place, with pictures. Open it beside your editor.</p>
+<figure><a href="svg/00_stack.svg"><img src="svg/00_stack.svg" alt="The koans run in Python on your machine and talk to containers: Postgres with DuckDB inside, an S3 bucket, an Iceberg catalog, and pg_lake for the last chapters" width="820" height="380" loading="lazy"></a><figcaption>Each arrow is a connection a koan makes. pg and s3 always run; the catalog starts the first time a chapter asks for it, and <code>pg_lake</code> only from chapter 18.</figcaption></figure>
+<p class="more">Read more</p>
+<ul class="links"><li><a href="https://docs.docker.com/compose/how-tos/profiles/">https://docs.docker.com/compose/how-tos/profiles/</a></li><li><a href="https://docs.pytest.org/en/stable/how-to/assert.html">https://docs.pytest.org/en/stable/how-to/assert.html</a></li></ul>
+</section>
+<footer>Built by <code>tools/lessons.py</code> from the lessons in <code>source/</code>; the pictures are plain SVG files under <code>lessons/svg/</code>, drawn by <code>tools/diagrams.py</code>. Lessons and pictures are under CC BY 4.0; see <code>LICENSE-lessons</code>.</footer>
+</main>
+</body>
+</html>
