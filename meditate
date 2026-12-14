@@ -4,6 +4,7 @@
     ./meditate              run every chapter, stop at the first koan that fails
     ./meditate 07           run only the chapter whose name starts with 07
     ./meditate --pull-lake  download the pg_lake images (~6 GB) after a disk check
+    ./meditate --up catalog start a stack profile (core, catalog, lake) and wait for it
     ./meditate --down       stop every container and delete their volumes
     ./meditate --remove-lake  print the command that frees the pg_lake images
 """
@@ -15,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-from stack import LAKE_IMAGES, lake_images_missing  # noqa: E402
+from stack import LAKE_IMAGES, PROFILES, StackNotReady, ensure, lake_images_missing  # noqa: E402
 
 LAKE_DOWNLOAD_GB = 6
 MIN_FREE_GB_AFTER = 15
@@ -55,6 +56,20 @@ def pull_lake() -> int:
     return 0
 
 
+def up(profiles: list[str]) -> int:
+    unknown = [name for name in profiles if name not in PROFILES]
+    if unknown:
+        print(f"Unknown profile: {', '.join(unknown)}. Choose from {', '.join(PROFILES)}.")
+        return 2
+    try:
+        for name in profiles:
+            ensure(name)
+    except StackNotReady as problem:
+        print(problem)
+        return 1
+    return 0
+
+
 def down() -> int:
     return subprocess.call(
         ["docker", "compose", "--profile", "*", "down", "--volumes", "--remove-orphans"], cwd=ROOT
@@ -64,6 +79,8 @@ def down() -> int:
 def main(args: list[str]) -> int:
     if args[:1] == ["--pull-lake"]:
         return pull_lake()
+    if args[:1] == ["--up"]:
+        return up(args[1:] or ["core"])
     if args[:1] == ["--down"]:
         return down()
     if args[:1] == ["--remove-lake"]:

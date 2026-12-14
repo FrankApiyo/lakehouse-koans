@@ -31,6 +31,9 @@ Same shape as oidc-koans:
 - Each chapter opens with a lesson that ends in "Read more" links. Source videos are linked with
   timestamps. `lessons/index.html` gathers every lesson.
 - Refusal koans sit beside acceptance koans, so a check that refuses everything still fails.
+- Pictures keep the course engaging (the learner asked for them): every chapter has at least one
+  SVG that shows the mechanism it teaches, drawn from `tools/pictures/cNN_*.py`. The lessons page
+  shows them beside the lesson, and the runner's footer links the chapter's section.
 
 Unlike oidc-koans, the course is not offline. The point is to watch real Postgres, DuckDB and
 Iceberg behave, so the koans talk to containers.

@@ -35,12 +35,16 @@ class Profile:
     name: str
     port: int
     compose_profile: str | None
+    services: tuple[str, ...]
+    setup: str | None = None
 
 
+# `up --wait` counts a one-shot container that exits as a failure, so only the
+# long-running services are waited on, and a profile's setup step runs on its own.
 PROFILES = {
-    "core": Profile("core", 55432, None),
-    "catalog": Profile("catalog", 58181, "catalog"),
-    "lake": Profile("lake", 55433, "lake"),
+    "core": Profile("core", 55432, None, ("pg", "s3")),
+    "catalog": Profile("catalog", 58181, "catalog", ("lakekeeper",), setup="lakekeeper-init"),
+    "lake": Profile("lake", 55433, "lake", ("lake-pg",)),
 }
 
 
@@ -86,11 +90,16 @@ def ensure(profile_name: str) -> None:
             "Run ./meditate --pull-lake, which checks free disk first."
         )
     args = ["--profile", profile.compose_profile] if profile.compose_profile else []
-    result = _docker(*args, "up", "-d", "--build", "--wait")
-    if result.returncode != 0:
-        raise StackNotReady(
-            f"docker compose could not start the {profile_name} stack:\n{result.stderr[-2000:]}"
-        )
+    steps = [[*args, "up", "-d", "--build", "--wait", *PROFILES["core"].services, *profile.services]]
+    if profile.setup:
+        steps = [*steps, [*args, "run", "--rm", profile.setup]]
+    for step in steps:
+        result = _docker(*step)
+        if result.returncode != 0:
+            raise StackNotReady(
+                f"docker compose could not start the {profile_name} stack:\n"
+                f"{result.stderr[-2000:]}"
+            )
 
 
 def empty_prefix(prefix: str) -> None:

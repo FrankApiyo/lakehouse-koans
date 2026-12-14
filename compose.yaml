@@ -65,13 +65,14 @@ services:
     depends_on: { lakekeeper: { condition: service_healthy } }
     volumes: [./docker/lakekeeper/warehouse.json:/warehouse.json:ro]
     entrypoint: /bin/sh
-    # Bootstrap answers 4xx once it has run; the warehouse answers 409 once it exists.
+    # Bootstrap refuses once it has run, so the result is only read from the warehouse step.
     command:
       - -c
       - |
-        curl -s -X POST http://lakekeeper:8181/management/v1/bootstrap -H 'Content-Type: application/json' -d '{"accept-terms-of-use":true}'
+        curl -s -o /dev/null -X POST http://lakekeeper:8181/management/v1/bootstrap -H 'Content-Type: application/json' -d '{"accept-terms-of-use":true}'
+        curl -s http://lakekeeper:8181/management/v1/warehouse | grep -q '"name":"koans"' && exit 0
         code=$$(curl -s -o /dev/null -w '%{http_code}' -X POST http://lakekeeper:8181/management/v1/warehouse -H 'Content-Type: application/json' -d @/warehouse.json)
-        case $$code in 201|409) exit 0 ;; *) echo "warehouse: $$code"; exit 1 ;; esac
+        [ "$$code" = 201 ] || { echo "warehouse: $$code"; exit 1; }
 
   lake-pgduck:
     profiles: [lake]
