@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" width="820" height="470" role="img" aria-label="One 8 kB page in three states. Line pointers grow from the front, tuples from the end. An UPDATE adds a new tuple and marks the old one; VACUUM removes the old tuple and turns its pointer into a redirect">
+<defs><marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/></marker><marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/></marker><marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker><marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker></defs>
+<rect width="820" height="470" fill="#fafaf9"/>
+<text x="158" y="26" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">line pointers grow this way -&gt;</tspan></text>
+<text x="800" y="26" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="end" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">&lt;- tuples fill from the end</tspan></text>
+<text x="20" y="96" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#1f2937" font-weight="bold" xml:space="preserve">INSERT x3</text>
+<rect x="150" y="40" width="650" height="112" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="158" y="48" width="64" height="30" rx="4" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5"/>
+<text x="190" y="68" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">header</text>
+<rect x="230" y="48" width="68" height="30" rx="4" fill="#dbeafe" stroke="#1f2937" stroke-width="1.5"/>
+<text x="264" y="68" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">lp 1</text>
+<rect x="304" y="48" width="68" height="30" rx="4" fill="#dbeafe" stroke="#1f2937" stroke-width="1.5"/>
+<text x="338" y="68" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">lp 2</text>
+<rect x="378" y="48" width="68" height="30" rx="4" fill="#dbeafe" stroke="#1f2937" stroke-width="1.5"/>
+<text x="412" y="68" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">lp 3</text>
+<rect x="672" y="90" width="120" height="44" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="732" y="108" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">1 ada</text>
+<text x="732" y="124" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">xmin T1</tspan></text>
+<rect x="546" y="90" width="120" height="44" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="606" y="108" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">2 bo</text>
+<text x="606" y="124" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">xmin T1</tspan></text>
+<rect x="420" y="90" width="120" height="44" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="480" y="108" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">3 cy</text>
+<text x="480" y="124" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">xmin T1</tspan></text>
+<text x="20" y="236" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#1f2937" font-weight="bold" xml:space="preserve">UPDATE id 1</text>
+<rect x="150" y="180" width="650" height="112" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="158" y="188" width="64" height="30" rx="4" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5"/>
+<text x="190" y="208" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">header</text>
+<rect x="230" y="188" width="68" height="30" rx="4" fill="#dbeafe" stroke="#1f2937" stroke-width="1.5"/>
+<text x="264" y="208" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">lp 1</text>
+<rect x="304" y="188" width="68" height="30" rx="4" fill="#dbeafe" stroke="#1f2937" stroke-width="1.5"/>
+<text x="338" y="208" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">lp 2</text>
+<rect x="378" y="188" width="68" height="30" rx="4" fill="#dbeafe" stroke="#1f2937" stroke-width="1.5"/>
+<text x="412" y="208" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">lp 3</text>
+<rect x="452" y="188" width="68" height="30" rx="4" fill="#dbeafe" stroke="#1f2937" stroke-width="1.5"/>
+<text x="486" y="208" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">lp 4</text>
+<rect x="672" y="230" width="120" height="44" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="732" y="248" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">1 ada</text>
+<text x="732" y="264" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">xmin T1 xmax T2</tspan></text>
+<rect x="546" y="230" width="120" height="44" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="606" y="248" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">2 bo</text>
+<text x="606" y="264" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">xmin T1</tspan></text>
+<rect x="420" y="230" width="120" height="44" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="480" y="248" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">3 cy</text>
+<text x="480" y="264" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">xmin T1</tspan></text>
+<rect x="294" y="230" width="120" height="44" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="354" y="248" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">1 ADA</text>
+<text x="354" y="264" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">xmin T2</tspan></text>
+<text x="158" y="286" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#dc2626">old t_ctid -&gt; (0,4)</tspan></text>
+<text x="20" y="376" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#1f2937" font-weight="bold" xml:space="preserve">VACUUM</text>
+<rect x="150" y="320" width="650" height="112" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="158" y="328" width="64" height="30" rx="4" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5"/>
+<text x="190" y="348" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">header</text>
+<rect x="230" y="328" width="68" height="30" rx="4" fill="#fef3c7" stroke="#1f2937" stroke-width="1.5"/>
+<text x="264" y="348" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">1 -&gt; 4</text>
+<rect x="304" y="328" width="68" height="30" rx="4" fill="#dbeafe" stroke="#1f2937" stroke-width="1.5"/>
+<text x="338" y="348" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">lp 2</text>
+<rect x="378" y="328" width="68" height="30" rx="4" fill="#dbeafe" stroke="#1f2937" stroke-width="1.5"/>
+<text x="412" y="348" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">lp 3</text>
+<rect x="452" y="328" width="68" height="30" rx="4" fill="#dbeafe" stroke="#1f2937" stroke-width="1.5"/>
+<text x="486" y="348" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">lp 4</text>
+<rect x="546" y="370" width="120" height="44" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="606" y="388" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">2 bo</text>
+<text x="606" y="404" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">xmin T1</tspan></text>
+<rect x="420" y="370" width="120" height="44" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="480" y="388" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">3 cy</text>
+<text x="480" y="404" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">xmin T1</tspan></text>
+<rect x="294" y="370" width="120" height="44" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="354" y="388" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">1 ADA</text>
+<text x="354" y="404" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">xmin T2</tspan></text>
+<text x="732" y="396" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">free space</tspan></text>
+<text x="410" y="456" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">T1, T2: transaction ids. Blue live, red dead, yellow a redirect.</tspan></text>
+</svg>

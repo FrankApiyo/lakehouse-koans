@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-label="Left, a swamp: three files claim to be customer 1 and the reader cannot tell which is current. Right, an Iceberg table: the catalog names one metadata file, 00002">
+<defs><marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/></marker><marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/></marker><marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker><marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker></defs>
+<rect width="820" height="360" fill="#fafaf9"/>
+<text x="205" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="bold" xml:space="preserve">lake, no table format</text>
+<rect x="20" y="44" width="370" height="180" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="36" y="66" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve">s3://lake/c01/crm/</text>
+<rect x="40" y="82" width="330" height="34" rx="4" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+<text x="205" y="104" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">customers-2026-12-01.parquet</text>
+<rect x="40" y="126" width="330" height="34" rx="4" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+<text x="205" y="148" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">customers-final.parquet</text>
+<rect x="40" y="170" width="330" height="34" rx="4" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+<text x="205" y="192" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">customers-final-v2.parquet</text>
+<rect x="80" y="262" width="250" height="56" rx="4" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5"/>
+<text x="205" y="286" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">reader</text>
+<text x="205" y="302" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">id = 1: three emails. Which one?</tspan></text>
+<line x1="205" y1="258" x2="205" y2="228" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+<text x="615" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="bold" xml:space="preserve">lakehouse: Iceberg table accounts</text>
+<rect x="610" y="44" width="180" height="56" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="700" y="68" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">catalog</text>
+<text x="700" y="84" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">accounts: 00002</tspan></text>
+<rect x="430" y="124" width="370" height="180" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="446" y="146" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve">metadata/ in the bucket</text>
+<rect x="450" y="160" width="330" height="34" rx="4" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+<text x="615" y="182" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">00002-....metadata.json</text>
+<rect x="450" y="204" width="330" height="34" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="615" y="226" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">00001-....metadata.json</tspan></text>
+<rect x="450" y="248" width="330" height="34" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="615" y="270" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">00000-....metadata.json</tspan></text>
+<line x1="700" y1="100" x2="700" y2="156" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+<text x="615" y="330" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">older files stay, but nobody reads them as the table</tspan></text>
+</svg>

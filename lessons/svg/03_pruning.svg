@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" role="img" aria-label="Four monthly partitions on a timeline. A query on February scans only pruned_2026_02; the other partitions and the default are pruned. A late row from December 2025 lands in the default partition.">
+<defs><marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/></marker><marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/></marker><marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker><marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker></defs>
+<rect width="820" height="330" fill="#fafaf9"/>
+<text x="410" y="32" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#2563eb">WHERE ts &gt;= '2026-02-01' AND ts &lt; '2026-03-01'</tspan></text>
+<line x1="410" y1="40" x2="410" y2="86" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+<rect x="190" y="90" width="140" height="60" rx="4" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="260" y="125" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">pruned_2026_01</tspan></text>
+<text x="260" y="172" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">pruned</tspan></text>
+<rect x="340" y="90" width="140" height="60" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="410" y="125" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">pruned_2026_02</text>
+<text x="410" y="172" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#2563eb">scanned</tspan></text>
+<rect x="490" y="90" width="140" height="60" rx="4" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="560" y="125" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">pruned_2026_03</tspan></text>
+<text x="560" y="172" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">pruned</tspan></text>
+<rect x="640" y="90" width="140" height="60" rx="4" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="710" y="125" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">pruned_2026_04</tspan></text>
+<text x="710" y="172" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">pruned</tspan></text>
+<line x1="40" y1="200" x2="800" y2="200" stroke="#6b7280" stroke-width="1" marker-end="url(#arrow-muted)"/>
+<line x1="190" y1="195" x2="190" y2="205" stroke="#6b7280" stroke-width="1"/>
+<text x="190" y="220" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">Jan 1</tspan></text>
+<line x1="340" y1="195" x2="340" y2="205" stroke="#6b7280" stroke-width="1"/>
+<text x="340" y="220" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">Feb 1</tspan></text>
+<line x1="490" y1="195" x2="490" y2="205" stroke="#6b7280" stroke-width="1"/>
+<text x="490" y="220" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">Mar 1</tspan></text>
+<line x1="640" y1="195" x2="640" y2="205" stroke="#6b7280" stroke-width="1"/>
+<text x="640" y="220" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">Apr 1</tspan></text>
+<line x1="790" y1="195" x2="790" y2="205" stroke="#6b7280" stroke-width="1"/>
+<text x="790" y="220" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">May 1</tspan></text>
+<text x="800" y="192" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">ts</tspan></text>
+<circle cx="110" cy="200" r="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="110" y="185" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#dc2626">2025-12-24 18:00</tspan></text>
+<line x1="110" y1="207" x2="110" y2="246" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+<rect x="30" y="250" width="200" height="56" rx="4" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="130" y="274" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">pruned_default</tspan></text>
+<text x="130" y="292" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">rows no other partition takes</tspan></text>
+<text x="240" y="282" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">pruned too: February is covered</tspan></text>
+<rect x="470" y="250" width="330" height="40" rx="4" fill="#fef3c7" stroke="#6b7280" stroke-width="1"/>
+<text x="478" y="268" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">EXPLAIN (COSTS OFF)</tspan></text>
+<text x="478" y="283" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve">  -&gt;  Seq Scan on <tspan fill="#2563eb">pruned_2026_02</tspan></text>
+</svg>

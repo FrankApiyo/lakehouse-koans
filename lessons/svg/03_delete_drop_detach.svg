@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" role="img" aria-label="Three ways to remove January. DELETE leaves 744 dead tuples in five pages that stay. DROP TABLE removes the partition and its file. DETACH PARTITION keeps the rows in a table of their own.">
+<defs><marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/></marker><marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/></marker><marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker><marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker></defs>
+<rect width="820" height="300" fill="#fafaf9"/>
+<text x="140" y="36" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">DELETE ... WHERE January</text>
+<rect x="20" y="56" width="240" height="120" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="140" y="80" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">deleted_2026_01</text>
+<rect x="34" y="104" width="36" height="44" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+<line x1="38" y1="108" x2="66" y2="144" stroke="#dc2626" stroke-width="1.2"/>
+<line x1="66" y1="108" x2="38" y2="144" stroke="#dc2626" stroke-width="1.2"/>
+<rect x="78" y="104" width="36" height="44" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+<line x1="82" y1="108" x2="110" y2="144" stroke="#dc2626" stroke-width="1.2"/>
+<line x1="110" y1="108" x2="82" y2="144" stroke="#dc2626" stroke-width="1.2"/>
+<rect x="122" y="104" width="36" height="44" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+<line x1="126" y1="108" x2="154" y2="144" stroke="#dc2626" stroke-width="1.2"/>
+<line x1="154" y1="108" x2="126" y2="144" stroke="#dc2626" stroke-width="1.2"/>
+<rect x="166" y="104" width="36" height="44" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+<line x1="170" y1="108" x2="198" y2="144" stroke="#dc2626" stroke-width="1.2"/>
+<line x1="198" y1="108" x2="170" y2="144" stroke="#dc2626" stroke-width="1.2"/>
+<rect x="210" y="104" width="36" height="44" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+<line x1="214" y1="108" x2="242" y2="144" stroke="#dc2626" stroke-width="1.2"/>
+<line x1="242" y1="108" x2="214" y2="144" stroke="#dc2626" stroke-width="1.2"/>
+<text x="140" y="226" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#dc2626">744 dead tuples</tspan></text>
+<text x="140" y="244" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">5 pages, 40,960 bytes, stay</text>
+<text x="140" y="262" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">VACUUM must clean them</text>
+<text x="410" y="36" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">DROP TABLE dropped_2026_01</text>
+<rect x="290" y="56" width="240" height="120" rx="4" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="410" y="80" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">dropped_2026_01</tspan></text>
+<text x="410" y="130" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#dc2626">no table, no file</tspan></text>
+<text x="410" y="226" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">no dead tuples</text>
+<text x="410" y="244" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">the file is removed at once</text>
+<text x="410" y="262" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">the rows are gone for good</text>
+<text x="680" y="36" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">DETACH PARTITION</text>
+<rect x="560" y="56" width="240" height="120" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="680" y="80" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">detached_2026_01</text>
+<rect x="574" y="104" width="36" height="44" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+<rect x="618" y="104" width="36" height="44" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+<rect x="662" y="104" width="36" height="44" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+<rect x="706" y="104" width="36" height="44" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+<rect x="750" y="104" width="36" height="44" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+<text x="680" y="196" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#2563eb">a standalone table now</tspan></text>
+<text x="680" y="226" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">744 rows, untouched</text>
+<text x="680" y="244" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">the parent no longer sees them</text>
+<text x="680" y="262" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">copy them, then DROP</text>
+</svg>

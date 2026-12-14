@@ -1,0 +1,4 @@
+https://www.postgresql.org/docs/18/storage-page-layout.html
+https://www.postgresql.org/docs/18/mvcc-intro.html
+https://www.postgresql.org/docs/18/routine-vacuuming.html#VACUUM-FOR-SPACE-RECOVERY
+https://www.postgresql.org/docs/18/storage-toast.html

@@ -6,6 +6,7 @@ The koans need the stack, so this runs in CI. Locally, run one chapter with
 """
 
 import ast
+import html
 import re
 import subprocess
 import sys
@@ -209,7 +210,7 @@ def test_lessons_page_works_offline():
     remote = [
         ref
         for ref in REMOTE_REFERENCE.findall(page)
-        if not (f'<a href="{ref}">' in page and ref in verified)
+        if not (f'<a href="{ref}">' in page and html.unescape(ref) in verified)
     ]
     assert remote == []
     assert EXTERNAL_LOAD.findall(page) == []

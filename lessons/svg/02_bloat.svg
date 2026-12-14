@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-label="The same table in pages after each step of the bloat koans: deleting leaves dead pages, inserting without VACUUM grows the file, VACUUM lets new rows reuse pages, and VACUUM FULL writes a smaller file">
+<defs><marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/></marker><marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/></marker><marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker><marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker></defs>
+<rect width="820" height="360" fill="#fafaf9"/>
+<text x="20" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#1f2937" font-weight="bold" xml:space="preserve">1,000 rows</text>
+<text x="20" y="60" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">18 pages</tspan></text>
+<rect x="180" y="30" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="204" y="30" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="228" y="30" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="252" y="30" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="276" y="30" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="300" y="30" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="324" y="30" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="348" y="30" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="372" y="30" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="396" y="30" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="420" y="30" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="444" y="30" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="468" y="30" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="492" y="30" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="516" y="30" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="540" y="30" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="564" y="30" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="588" y="30" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="20" y="100" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#1f2937" font-weight="bold" xml:space="preserve">DELETE oldest 500</text>
+<text x="20" y="116" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">18 pages</tspan></text>
+<rect x="180" y="86" width="20" height="28" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<rect x="204" y="86" width="20" height="28" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<rect x="228" y="86" width="20" height="28" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<rect x="252" y="86" width="20" height="28" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<rect x="276" y="86" width="20" height="28" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<rect x="300" y="86" width="20" height="28" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<rect x="324" y="86" width="20" height="28" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<rect x="348" y="86" width="20" height="28" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<rect x="372" y="86" width="20" height="28" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<rect x="396" y="86" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="420" y="86" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="444" y="86" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="468" y="86" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="492" y="86" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="516" y="86" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="540" y="86" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="564" y="86" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="588" y="86" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="20" y="156" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#1f2937" font-weight="bold" xml:space="preserve">+500, no VACUUM</text>
+<text x="20" y="172" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">26 pages</tspan></text>
+<rect x="180" y="142" width="20" height="28" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<rect x="204" y="142" width="20" height="28" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<rect x="228" y="142" width="20" height="28" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<rect x="252" y="142" width="20" height="28" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<rect x="276" y="142" width="20" height="28" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<rect x="300" y="142" width="20" height="28" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<rect x="324" y="142" width="20" height="28" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<rect x="348" y="142" width="20" height="28" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<rect x="372" y="142" width="20" height="28" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<rect x="396" y="142" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="420" y="142" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="444" y="142" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="468" y="142" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="492" y="142" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="516" y="142" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="540" y="142" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="564" y="142" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="588" y="142" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="612" y="142" width="20" height="28" rx="2" fill="#fef3c7" stroke="#1f2937" stroke-width="1"/>
+<rect x="636" y="142" width="20" height="28" rx="2" fill="#fef3c7" stroke="#1f2937" stroke-width="1"/>
+<rect x="660" y="142" width="20" height="28" rx="2" fill="#fef3c7" stroke="#1f2937" stroke-width="1"/>
+<rect x="684" y="142" width="20" height="28" rx="2" fill="#fef3c7" stroke="#1f2937" stroke-width="1"/>
+<rect x="708" y="142" width="20" height="28" rx="2" fill="#fef3c7" stroke="#1f2937" stroke-width="1"/>
+<rect x="732" y="142" width="20" height="28" rx="2" fill="#fef3c7" stroke="#1f2937" stroke-width="1"/>
+<rect x="756" y="142" width="20" height="28" rx="2" fill="#fef3c7" stroke="#1f2937" stroke-width="1"/>
+<rect x="780" y="142" width="20" height="28" rx="2" fill="#fef3c7" stroke="#1f2937" stroke-width="1"/>
+<text x="20" y="212" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#1f2937" font-weight="bold" xml:space="preserve">VACUUM, then +500</text>
+<text x="20" y="228" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">18 pages</tspan></text>
+<rect x="180" y="198" width="20" height="28" rx="2" fill="#fef3c7" stroke="#1f2937" stroke-width="1"/>
+<rect x="204" y="198" width="20" height="28" rx="2" fill="#fef3c7" stroke="#1f2937" stroke-width="1"/>
+<rect x="228" y="198" width="20" height="28" rx="2" fill="#fef3c7" stroke="#1f2937" stroke-width="1"/>
+<rect x="252" y="198" width="20" height="28" rx="2" fill="#fef3c7" stroke="#1f2937" stroke-width="1"/>
+<rect x="276" y="198" width="20" height="28" rx="2" fill="#fef3c7" stroke="#1f2937" stroke-width="1"/>
+<rect x="300" y="198" width="20" height="28" rx="2" fill="#fef3c7" stroke="#1f2937" stroke-width="1"/>
+<rect x="324" y="198" width="20" height="28" rx="2" fill="#fef3c7" stroke="#1f2937" stroke-width="1"/>
+<rect x="348" y="198" width="20" height="28" rx="2" fill="#fef3c7" stroke="#1f2937" stroke-width="1"/>
+<rect x="372" y="198" width="20" height="28" rx="2" fill="#fef3c7" stroke="#1f2937" stroke-width="1"/>
+<rect x="396" y="198" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="420" y="198" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="444" y="198" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="468" y="198" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="492" y="198" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="516" y="198" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="540" y="198" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="564" y="198" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="588" y="198" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="20" y="268" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#1f2937" font-weight="bold" xml:space="preserve">VACUUM FULL</text>
+<text x="20" y="284" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">9 pages</tspan></text>
+<rect x="180" y="254" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="204" y="254" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="228" y="254" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="252" y="254" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="276" y="254" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="300" y="254" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="324" y="254" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="348" y="254" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="372" y="254" width="20" height="28" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<rect x="180" y="316" width="16" height="16" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="202" y="329" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve">live rows</text>
+<rect x="330" y="316" width="16" height="16" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<text x="352" y="329" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve">dead tuples</text>
+<rect x="480" y="316" width="16" height="16" rx="2" fill="#fef3c7" stroke="#1f2937" stroke-width="1"/>
+<text x="502" y="329" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve">new rows</text>
+</svg>

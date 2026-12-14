@@ -1,0 +1,4 @@
+https://github.com/pgpartman/pg_partman/blob/v5.5.1/doc/pg_partman.md#run_maintenance
+https://github.com/pgpartman/pg_partman/blob/v5.5.1/doc/pg_partman.md#retention
+https://github.com/citusdata/pg_cron/blob/v1.6.8/README.md#managing-and-creating-jobs
+https://github.com/Snowflake-Labs/pg_lake/blob/main/docs/use-case-archiving.md#automate-it
