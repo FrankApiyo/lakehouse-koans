@@ -1,0 +1,4 @@
+https://www.postgresql.org/docs/current/protocol-replication.html#PROTOCOL-REPLICATION-CREATE-REPLICATION-SLOT
+https://www.youtube.com/watch?v=_tgiCopf8aY&t=61s
+https://www.youtube.com/watch?v=mtq63fDyqtA&t=1084s
+https://www.youtube.com/watch?v=hzA55z52YdE&t=454s

@@ -1,0 +1,4 @@
+https://www.youtube.com/watch?v=XjXApp5Wqdg&t=558s
+https://www.youtube.com/watch?v=XjXApp5Wqdg&t=1032s
+https://www.youtube.com/watch?v=VPpiaD0qtYg&t=30s
+https://docs.getdbt.com/docs/build/data-tests#generic-data-tests

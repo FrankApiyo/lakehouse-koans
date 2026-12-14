@@ -1,0 +1,4 @@
+https://www.youtube.com/watch?v=qZEnyb3jHD8&t=184s
+https://www.youtube.com/watch?v=4eKnmAlzOuw&t=884s
+https://www.youtube.com/watch?v=8jHSGdk_Iqg&t=310s
+https://ducklake.select/docs/stable/duckdb/advanced_features/conflict_resolution

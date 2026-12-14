@@ -1,0 +1,4 @@
+https://www.postgresql.org/docs/18/logicaldecoding-example.html
+https://www.postgresql.org/docs/18/logicaldecoding-explanation.html#LOGICALDECODING-REPLICATION-SLOTS
+https://www.postgresql.org/docs/18/test-decoding.html
+https://www.postgresql.org/docs/18/runtime-config-replication.html#GUC-MAX-SLOT-WAL-KEEP-SIZE

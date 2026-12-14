@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-label="Transaction A inserts first. Transaction B inserts and commits. A commits last. A third transaction inserts and rolls back. The stream on the right shows B whole, BEGIN to COMMIT, then A whole, and nothing from the rollback">
+<defs><marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/></marker><marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/></marker><marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker><marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker></defs>
+<rect width="820" height="360" fill="#fafaf9"/>
+<rect x="15" y="20" width="190" height="44" rx="4" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5"/>
+<text x="110" y="38" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">transaction A</text>
+<text x="110" y="54" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">first connection</tspan></text>
+<line x1="110" y1="64" x2="110" y2="300" stroke="#6b7280" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="217" y="20" width="190" height="44" rx="4" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5"/>
+<text x="312" y="38" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">transaction B</text>
+<text x="312" y="54" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">pg, autocommit</tspan></text>
+<line x1="312" y1="64" x2="312" y2="300" stroke="#6b7280" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="419" y="20" width="190" height="44" rx="4" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5"/>
+<text x="514" y="38" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">transaction C</text>
+<text x="514" y="54" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">rolls back</tspan></text>
+<line x1="514" y1="64" x2="514" y2="300" stroke="#6b7280" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="20" y="86" width="180" height="25" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<text x="28" y="104" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve">INSERT 'A begun first'</text>
+<rect x="222" y="126" width="180" height="25" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<text x="230" y="144" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve">INSERT 'B begun second'</text>
+<rect x="222" y="166" width="180" height="25" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<text x="230" y="184" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#16a34a">COMMIT</tspan></text>
+<rect x="20" y="206" width="180" height="25" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<text x="28" y="224" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#16a34a">COMMIT</tspan></text>
+<rect x="424" y="126" width="180" height="25" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<text x="432" y="144" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">INSERT 'never'</tspan></text>
+<rect x="424" y="166" width="180" height="25" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<text x="432" y="184" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#dc2626">ROLLBACK</tspan></text>
+<rect x="624" y="20" width="176" height="280" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="712" y="42" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="bold" xml:space="preserve">the slot's stream</text>
+<text x="640" y="74" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">BEGIN</tspan></text>
+<text x="640" y="100" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve">INSERT B</text>
+<text x="640" y="126" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">COMMIT</tspan></text>
+<text x="640" y="152" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">BEGIN</tspan></text>
+<text x="640" y="178" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve">INSERT A</text>
+<text x="640" y="204" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">COMMIT</tspan></text>
+<text x="712" y="248" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#dc2626">C never appears</tspan></text>
+<text x="410" y="336" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">changes arrive whole, in commit order, not in the order they were made</tspan></text>
+</svg>
