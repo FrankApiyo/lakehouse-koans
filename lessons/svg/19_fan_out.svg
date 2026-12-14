@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440" role="img" aria-label="Left: a query on the UNION ALL view runs in Postgres. HashAggregate and Append are Postgres nodes; each heap partition and the default is a Seq Scan; the archive is a Foreign Scan whose reading runs in DuckDB. Right: a query on the archive alone is one Custom Scan (Query Pushdown) node that DuckDB runs whole, opening one of three month files">
+<defs><marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/></marker><marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/></marker><marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker><marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker></defs>
+<rect width="860" height="440" fill="#fafaf9"/>
+<text x="20" y="30" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#2563eb">SELECT event_type, count(*) FROM fanned_all GROUP BY 1</tspan></text>
+<rect x="20" y="46" width="220" height="40" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="130" y="71" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">HashAggregate</text>
+<rect x="20" y="106" width="220" height="40" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="130" y="131" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">Append</text>
+<line x1="130" y1="86" x2="130" y2="102" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+<rect x="60" y="166" width="280" height="36" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="200" y="189" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">Seq Scan on fanned_p20260401</text>
+<line x1="40" y1="184" x2="56" y2="184" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+<rect x="60" y="212" width="280" height="36" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="200" y="235" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">Seq Scan on … p20260601 …</text>
+<line x1="40" y1="230" x2="56" y2="230" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+<rect x="60" y="258" width="280" height="36" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="200" y="281" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">Seq Scan on default</text>
+<line x1="40" y1="276" x2="56" y2="276" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+<line x1="40" y1="146" x2="40" y2="320" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="60" y="302" width="340" height="104" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="76" y="324" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve">Foreign Scan on fanned_archive</text>
+<text x="76" y="344" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#7c3aed">Engine: DuckDB</tspan></text>
+<rect x="76" y="356" width="300" height="36" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="226" y="379" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">READ_PARQUET</text>
+<line x1="40" y1="320" x2="56" y2="320" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+<text x="352" y="190" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#2563eb">Postgres</tspan></text>
+<text x="352" y="206" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#2563eb">runs these</tspan></text>
+<line x1="470" y1="40" x2="470" y2="420" stroke="#6b7280" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="490" y="30" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#7c3aed">… FROM fanned_archive</tspan></text>
+<text x="490" y="48" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#7c3aed">WHERE event_time &lt; '2026-02-01'</tspan></text>
+<rect x="490" y="62" width="350" height="200" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="506" y="86" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve">Custom Scan (Query Pushdown)</text>
+<text x="506" y="106" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#7c3aed">Engine: DuckDB</tspan></text>
+<text x="506" y="124" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#7c3aed">Data Files Scanned: 1</tspan></text>
+<rect x="506" y="136" width="318" height="34" rx="4" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="665" y="158" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">HASH_GROUP_BY</text>
+<rect x="506" y="180" width="318" height="34" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="665" y="202" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">READ_PARQUET</text>
+<text x="506" y="238" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#7c3aed">DuckDB groups and reads</tspan></text>
+<rect x="500" y="290" width="104" height="40" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="552" y="315" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">month=01</text>
+<text x="552" y="348" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#ea580c">read</tspan></text>
+<rect x="616" y="290" width="104" height="40" rx="4" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5"/>
+<text x="668" y="315" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">month=02</text>
+<text x="668" y="348" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">skipped</tspan></text>
+<rect x="732" y="290" width="104" height="40" rx="4" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5"/>
+<text x="784" y="315" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve">month=03</text>
+<text x="784" y="348" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#6b7280">skipped</tspan></text>
+<rect x="490" y="370" width="350" height="40" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<text x="498" y="388" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve">WHERE event_time &gt;= '2026-05-01'</text>
+<text x="498" y="403" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="start" fill="#1f2937" font-weight="normal" xml:space="preserve"><tspan fill="#7c3aed">archive side: EMPTY_RESULT</tspan></text>
+</svg>

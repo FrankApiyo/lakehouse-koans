@@ -1,0 +1,3 @@
+https://github.com/Snowflake-Labs/pg_lake/blob/v3.7.4/README.md#architecture
+https://github.com/Snowflake-Labs/pg_lake/blob/v3.7.4/docs/iceberg-catalogs.md#the-postgresql-catalog
+https://github.com/Snowflake-Labs/pg_lake/blob/v3.7.4/docs/iceberg-maintenance.md#the-deletion-queue

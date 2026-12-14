@@ -1,0 +1,4 @@
+https://github.com/Snowflake-Labs/pg_lake/blob/v3.7.4/docs/use-case-archiving.md#move-old-partitions-to-iceberg
+https://github.com/Snowflake-Labs/pg_lake/blob/v3.7.4/docs/use-case-archiving.md#late-rows
+https://github.com/Snowflake-Labs/pg_lake/blob/v3.7.4/docs/use-case-archiving.md#query-the-archive
+https://github.com/pgpartman/pg_partman/blob/v5.5.1/doc/pg_partman.md#retention

@@ -1,0 +1,4 @@
+https://github.com/Snowflake-Labs/pg_lake/blob/v3.7.4/docs/use-case-iceberg-sync.md#sync-new-rows-automatically
+https://github.com/Snowflake-Labs/pg_lake/blob/v3.7.4/docs/use-case-iceberg-sync.md#updates-and-deletes
+https://github.com/CrunchyData/pg_incremental/blob/v1.6.1/README.md#creating-a-sequence-pipeline
+https://github.com/Mooncake-Labs/pg_mooncake/blob/v0.3/README.md#overview
