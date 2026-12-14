@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [docker/pg_lake/**, .github/workflows/pg_lake-image.yml]
+    paths: [docker/pg_lake/koans-stages.Dockerfile]
 
 env:
   PG_LAKE_REF: v3.7.4
