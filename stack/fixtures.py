@@ -59,7 +59,7 @@ def pg(_core):
 
 def duckdb_connection() -> duckdb.DuckDBPyConnection:
     conn = duckdb.connect()
-    conn.execute("LOAD httpfs")
+    conn.execute("INSTALL httpfs; LOAD httpfs")
     conn.execute(
         f"CREATE SECRET koans_s3 (TYPE s3, KEY_ID '{S3_KEY}', SECRET '{S3_SECRET}', "
         f"ENDPOINT '{S3_ENDPOINT}', URL_STYLE 'path', USE_SSL false, REGION 'us-east-1')"
@@ -96,7 +96,7 @@ def _catalog(_core):
 
 def _attach_catalog() -> duckdb.DuckDBPyConnection:
     conn = duckdb_connection()
-    conn.execute("LOAD iceberg")
+    conn.execute("INSTALL iceberg; LOAD iceberg")
     # Lakekeeper would hand out its in-network S3 address, which the host cannot
     # resolve, so DuckDB uses its own secret instead of delegated credentials.
     conn.execute(
