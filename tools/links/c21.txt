@@ -1,0 +1,4 @@
+https://debezium.io/documentation/reference/3.7/connectors/postgresql.html#postgresql-events
+https://debezium.io/documentation/reference/3.7/connectors/postgresql.html#postgresql-snapshots
+https://debezium.io/documentation/reference/3.7/connectors/postgresql.html#postgresql-kafka-connect-process-crashes
+https://kafka.apache.org/43/kafka-connect/user-guide/#rest-api
