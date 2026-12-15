@@ -7,6 +7,7 @@ root, after tools/diagrams.py:
 """
 
 import ast
+import json
 import re
 from html import escape
 from pathlib import Path
@@ -116,6 +117,32 @@ def _figure_html(name: str, caption: str, svg) -> str:
     )
 
 
+def photos(root: Path = ROOT) -> list[dict]:
+    """Credited photos from tools/photos.json; each file lives in lessons/photos/."""
+    return json.loads((root / "tools" / "photos.json").read_text())
+
+
+def _photo_html(photo: dict, lazy: bool) -> str:
+    src = escape(f"photos/{photo['file']}")
+    loading = ' loading="lazy"' if lazy else ""
+    credit = (
+        f'Photo: <a href="{escape(photo["source_url"])}">{escape(photo["author"], quote=False)}</a>, '
+        f'<a href="{escape(photo["license_url"])}">{escape(photo["license"], quote=False)}</a>'
+    )
+    return (
+        f'<figure class="photo"><img src="{src}" alt="{escape(photo["alt"])}" '
+        f'width="{photo["width"]}" height="{photo["height"]}"{loading}>'
+        f'<figcaption>{inline(photo["caption"])} <span class="credit">{credit}</span></figcaption></figure>'
+    )
+
+
+def _photos_html(chapter_photos: list[dict], lazy: bool) -> str:
+    if not chapter_photos:
+        return ""
+    figures = "".join(_photo_html(photo, lazy) for photo in chapter_photos)
+    return f'<div class="photos">{figures}</div>\n'
+
+
 def chapters(root: Path = ROOT) -> list[tuple[str, str, str]]:
     """(number, short name, lesson) for every chapter in source/, in order."""
     found = []
@@ -126,7 +153,7 @@ def chapters(root: Path = ROOT) -> list[tuple[str, str, str]]:
     return found
 
 
-def section_html(number: str, lesson: str, figures) -> str:
+def section_html(number: str, lesson: str, figures, chapter_photos=(), lazy=True) -> str:
     title, _, rest = lesson.partition("\n")
     body, _, more = rest.partition(READ_MORE)
     paragraphs = "\n".join(_block_html(block) for block in _blocks(body))
@@ -135,13 +162,14 @@ def section_html(number: str, lesson: str, figures) -> str:
     return (
         f'<section id="c{number}">\n'
         f"<h2><small>{number}</small>{inline(title.strip().removesuffix('.'))}</h2>\n"
-        f"{paragraphs}\n{pictures}{_links_html(urls)}</section>\n"
+        f"{_photos_html(list(chapter_photos), lazy)}{paragraphs}\n{pictures}{_links_html(urls)}</section>\n"
     )
 
 
 def build(root: Path = ROOT) -> str:
     """The whole page, the same text on every run."""
     drawings = diagrams.pictures()
+    credited = photos(root)
     found = chapters(root)
     nav = "".join(
         f'<a href="#c{number}">{number} {escape(name, quote=False)}</a>'
@@ -149,9 +177,13 @@ def build(root: Path = ROOT) -> str:
     )
     sections = "\n".join(
         section_html(
-            number, lesson, [p for p in drawings if p[0].startswith(f"{number}_")]
+            number,
+            lesson,
+            [p for p in drawings if p[0].startswith(f"{number}_")],
+            [photo for photo in credited if photo["chapter"] == number],
+            lazy=index > 0,
         )
-        for number, _, lesson in found
+        for index, (number, _, lesson) in enumerate(found)
     )
     return (
         "<!doctype html>\n"
@@ -166,7 +198,8 @@ def build(root: Path = ROOT) -> str:
         "<footer>Built by <code>tools/lessons.py</code> from the lessons in <code>source/</code>; "
         "the pictures are plain SVG files under <code>lessons/svg/</code>, drawn by "
         "<code>tools/diagrams.py</code>. Lessons and pictures are under CC BY 4.0; see "
-        "<code>LICENSE-lessons</code>.</footer>\n"
+        "<code>LICENSE-lessons</code>. The photos under <code>lessons/photos/</code> come from "
+        "Wikimedia Commons and keep their own licences, credited under each one.</footer>\n"
         "</main>\n</body>\n</html>\n"
     )
 

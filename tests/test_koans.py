@@ -204,9 +204,13 @@ def test_every_svg_is_used():
     assert (sorted(on_disk - shown), sorted(shown - on_disk)) == ([], [])
 
 
+def _photo_credit_links():
+    return {url for photo in lessons.photos(ROOT) for url in (photo["source_url"], photo["license_url"])}
+
+
 def test_lessons_page_works_offline():
     page = (LESSONS / "index.html").read_text()
-    verified = _verified_links()
+    verified = _verified_links() | _photo_credit_links()
     remote = [
         ref
         for ref in REMOTE_REFERENCE.findall(page)
@@ -233,3 +237,34 @@ def test_every_chapter_has_a_picture():
     chapters = {path.name.split("_", 1)[0] for path in (ROOT / "source").glob("*_test.py")}
     pictured = {name.split("_", 1)[0] for name, _ in diagrams.drawings()}
     assert sorted(chapters - pictured) == []
+
+
+FREE_LICENCES = re.compile(r"^(CC0|Public domain|CC BY(-SA)? [0-9.]+)$")
+
+
+def test_every_photo_is_credited_and_free():
+    credited = lessons.photos(ROOT)
+    on_disk = {path.name for path in (LESSONS / "photos").glob("*.jpg")}
+    assert sorted(photo["file"] for photo in credited) == sorted(on_disk)
+    incomplete = [
+        photo["file"]
+        for photo in credited
+        if not all(photo[key] for key in ("alt", "caption", "author", "source_url", "license_url"))
+        or not FREE_LICENCES.match(photo["license"])
+    ]
+    assert incomplete == []
+
+
+def test_photos_stay_small():
+    large = {
+        path.name: path.stat().st_size
+        for path in (LESSONS / "photos").glob("*.jpg")
+        if path.stat().st_size > 160_000
+    }
+    assert large == {}
+
+
+def test_every_chapter_has_a_photo():
+    chapters = {path.name.split("_", 1)[0] for path in (ROOT / "source").glob("*_test.py")}
+    photographed = {photo["chapter"] for photo in lessons.photos(ROOT)}
+    assert sorted(chapters - photographed) == []

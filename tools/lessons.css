@@ -19,6 +19,11 @@
   figure { margin: 18px 0; }
   figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fafaf9; }
   figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px; margin: 14px 0 18px; }
+  .photos figure { margin: 0; }
+  .photos img { aspect-ratio: 3 / 2; object-fit: cover; }
+  .photos figure:only-child img { aspect-ratio: 5 / 2; }
+  .credit { display: block; font-size: 12px; margin-top: 4px; }
   p.more { color: var(--muted); font-size: 14px; margin: 14px 0 4px; }
   ul.links { margin: 0; padding-left: 20px; font-size: 14px; }
   ul.links li { margin: 0 0 4px; }
