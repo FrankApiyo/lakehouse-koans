@@ -19,6 +19,7 @@ The koans talk to real services in Docker, started for you the first time a chap
 | s3 | 59000 (console 59001) | Silo, an S3-compatible store; bucket `lake` | always |
 | lakekeeper | 58181 | Iceberg REST catalog | from the catalog chapters |
 | lake-pg | 55433 | Postgres with pg_lake, and its DuckDB sidecar | chapters 18 to 20 |
+| kafka, connect | 59094, 58083 | Kafka and Debezium Connect | chapter 21 |
 
 Everything listens on 127.0.0.1 only, with throwaway passwords.
 

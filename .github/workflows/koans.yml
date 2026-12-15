@@ -17,7 +17,7 @@ jobs:
         run: |
           docker pull -q ghcr.io/frankapiyo/pg_lake:v3.7.4-pg18
           docker pull -q ghcr.io/frankapiyo/pgduck-server:v3.7.4-pg18
-      - run: ./meditate --up core catalog lake
+      - run: ./meditate --up core catalog lake cdc
       - run: .venv/bin/python -m pytest tests/ -p no:cacheprovider -q
       - if: failure()
         run: docker compose --profile catalog --profile lake logs --tail 200

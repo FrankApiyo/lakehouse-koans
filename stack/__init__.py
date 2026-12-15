@@ -24,6 +24,8 @@ S3_SECRET = "koansecret"
 CORE_DSN = os.environ.get("KOANS_PG", "postgresql://postgres:koan@127.0.0.1:55432/postgres")
 LAKE_DSN = os.environ.get("KOANS_LAKE_PG", "postgresql://postgres@127.0.0.1:55433/postgres")
 S3_ENDPOINT = os.environ.get("KOANS_S3", "127.0.0.1:59000")
+KAFKA_BOOTSTRAP = os.environ.get("KOANS_KAFKA", "127.0.0.1:59094")
+CONNECT_URL = os.environ.get("KOANS_CONNECT", "http://127.0.0.1:58083")
 CATALOG_URL = os.environ.get("KOANS_CATALOG", "http://127.0.0.1:58181/catalog")
 WAREHOUSE = "koans"
 
@@ -48,6 +50,7 @@ PROFILES = {
     "core": Profile("core", 55432, None, ("pg", "s3")),
     "catalog": Profile("catalog", 58181, "catalog", ("lakekeeper",), setup="lakekeeper-init"),
     "lake": Profile("lake", 55433, "lake", ("lake-pg",)),
+    "cdc": Profile("cdc", 58083, "cdc", ("connect",)),
 }
 
 
