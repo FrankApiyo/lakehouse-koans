@@ -1,5 +1,11 @@
 # Lakehouse koans
 
+![A red boathouse on the shore of a still lake, mirrored in the water](docs/img/lakehouse.jpg)
+
+<sub>A house on a lake: Postgres keeps the hot rows, the lake keeps the cold ones. Photo:
+[Forza1000](https://commons.wikimedia.org/wiki/File:A_boathouse_reflected_in_the_calm_waters_at_the_northern_edge_of_Lake_V%C3%A4ttern,_Sweden..jpg),
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons.</sub>
+
 Koans for the pattern that keeps Postgres small: hot data stays in Postgres, cold data moves to
 Iceberg files in object storage, and Postgres still queries it all. On the way there you meet
 what the words mean (lake, swamp, lakehouse, catalog), how Postgres stores rows, how Parquet and
